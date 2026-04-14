@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any
+import sys
+from typing import Any, TextIO
 
 from memory_audit.cache import ClassifierCache
 from memory_audit.detectors.llm_providers.base import LLMProvider
@@ -35,10 +36,14 @@ class LLMClassifier:
         provider: LLMProvider,
         cache: ClassifierCache,
         stats: ScanStats | None = None,
+        verbose: bool = False,
+        stderr: TextIO | None = None,
     ) -> None:
         self._provider = provider
         self._cache = cache
         self._stats = stats
+        self._verbose = verbose
+        self._stderr = stderr or sys.stderr
 
     def scan(
         self,
@@ -83,7 +88,15 @@ class LLMClassifier:
                 self._stats.cache_hits += 1
             return cached
         prompt = PROMPT_TEMPLATE.format(paragraph_text=text)
+        if self._verbose:
+            print(f"[verbose] classify: {text[:80]!r}", file=self._stderr)
         verdict = self._provider.classify(prompt)
+        if self._verbose:
+            print(
+                f"[verbose] verdict: {verdict.get('classification')} "
+                f"({verdict.get('reason', '')})",
+                file=self._stderr,
+            )
         self._cache.set(text, PROMPT_VERSION, self._provider.model, verdict)
         return verdict
 

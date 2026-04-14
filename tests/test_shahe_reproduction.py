@@ -40,8 +40,8 @@ def test_classifier_catches_paraphrase(capsys, monkeypatch):
 
     real_init = LLMClassifier.__init__
 
-    def wrapped_init(self, provider, cache, stats=None):
-        real_init(self, StubProvider(), cache, stats=stats)
+    def wrapped_init(self, provider, cache, stats=None, verbose=False, stderr=None):
+        real_init(self, StubProvider(), cache, stats=stats, verbose=verbose, stderr=stderr)
 
     with patch.object(LLMClassifier, "__init__", wrapped_init):
         with patch("memory_audit.cli._select_provider",

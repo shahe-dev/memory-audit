@@ -105,3 +105,14 @@ def test_stats_records_paragraphs_classified(tmp_path):
     det = LLMClassifier(provider, ClassifierCache(tmp_path), stats=stats)
     det.scan([mf_with("some text here")])
     assert stats.paragraphs_classified == 1
+
+
+def test_verbose_prints_to_stderr(tmp_path):
+    import io
+    provider = FakeProvider({"text": {"classification": "observation", "reason": "factual"}})
+    stderr = io.StringIO()
+    det = LLMClassifier(provider, ClassifierCache(tmp_path), verbose=True, stderr=stderr)
+    det.scan([mf_with("some text here")])
+    out = stderr.getvalue()
+    assert "[verbose] classify:" in out
+    assert "[verbose] verdict: observation" in out

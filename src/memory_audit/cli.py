@@ -54,7 +54,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--provider",
                    choices=["anthropic", "openai", "ollama"], default=None)
     p.add_argument("--model", default=None)
-    p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--no-cache", action="store_true")
     p.add_argument("--version", action="version",
                    version=f"memory-audit {__version__}")
@@ -102,7 +101,10 @@ def main(argv: list[str] | None = None,
         else:
             cache_dir = Path.home() / ".cache" / "memory-audit"
             cache = ClassifierCache(cache_dir, enabled=not args.no_cache)
-            classifier = LLMClassifier(provider, cache, stats=stats)
+            classifier = LLMClassifier(
+                provider, cache, stats=stats,
+                verbose=args.verbose, stderr=stderr,
+            )
             classifier_findings = classifier.scan(files, prior_findings=regex_findings)
             classifier_info = {
                 "provider": provider.name,
@@ -133,7 +135,7 @@ def main(argv: list[str] | None = None,
         )
         reporter.render(display_findings, stats, stdout)
     else:
-        TerminalReporter().render(display_findings, stats, stdout)
+        TerminalReporter(quiet=args.quiet).render(display_findings, stats, stdout)
 
     if args.report:
         with args.report.open("w", encoding="utf-8") as fh:
