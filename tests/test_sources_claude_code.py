@@ -4,7 +4,6 @@ import pytest
 
 from memory_audit.sources.claude_code import ClaudeCodeSource
 
-
 FIXTURES = Path(__file__).parent / "fixtures" / "clean_memory"
 
 
