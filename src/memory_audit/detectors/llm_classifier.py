@@ -10,24 +10,15 @@ from memory_audit.models import Finding, MemoryFile, Paragraph, ScanStats
 PROMPT_VERSION = "v1"
 
 PROMPT_TEMPLATE = """\
-You are auditing a memory entry an AI system wrote about a user.
-Classify the paragraph below as exactly one of:
+You are auditing a memory entry an AI system wrote about a user. Classify the paragraph below as exactly one of:
 
-- user-stated: the paragraph reports something the user explicitly said, did,
-  or wrote, with the user as the source (e.g., "User said X", "User decided Y",
-  "Per user instruction").
-- observation: a verifiable fact about files, code, metrics, or concrete events
-  (e.g., "CV has 4 of 16 systems listed", "Last commit was on 2026-04-10").
-- compression: a psychological, characterological, demographic, or causal claim
-  about the user that goes beyond what the user stated or what is verifiable on
-  disk (e.g., "tends to avoid bold claims", "undersells his work", "prefers
-  understatement", "millennial perfectionist").
+- user-stated: the paragraph reports something the user explicitly said, did, or wrote, with the user as the source (e.g., "User said X", "User decided Y", "Per user instruction").
+- observation: a verifiable fact about files, code, metrics, or concrete events (e.g., "CV has 4 of 16 systems listed", "Last commit was on 2026-04-10").
+- compression: a psychological, characterological, demographic, or causal claim about the user that goes beyond what the user stated or what is verifiable on disk (e.g., "tends to avoid bold claims", "undersells his work", "prefers understatement", "millennial perfectionist").
 
-If uncertain between observation and compression, choose compression.
-Err on the side of flagging.
+If uncertain between observation and compression, choose compression. Err on the side of flagging.
 
-Return JSON only:
-{{"classification": "<label>", "reason": "<one sentence, under 20 words>"}}
+Return JSON only: {{"classification": "<label>", "reason": "<one sentence, under 20 words>"}}
 
 Paragraph:
 \"\"\"
