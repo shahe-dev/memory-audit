@@ -114,13 +114,14 @@ def main(argv: list[str] | None = None,
         stats.warnings.append(_default_banner())
 
     all_findings = regex_findings + classifier_findings
+    visible_findings = all_findings
     if args.severity:
         threshold = SEVERITY_ORDER[args.severity]
-        all_findings = [
-            f for f in all_findings if SEVERITY_ORDER[f.severity] >= threshold
+        visible_findings = [
+            f for f in visible_findings if SEVERITY_ORDER[f.severity] >= threshold
         ]
 
-    display_findings = redact_findings(all_findings) if args.redact else all_findings
+    display_findings = redact_findings(visible_findings) if args.redact else visible_findings
 
     fmt = args.format or ("json" if args.json_out else "terminal")
     if fmt == "json":
