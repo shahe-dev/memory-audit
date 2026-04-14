@@ -42,3 +42,14 @@ def test_all_cohort_rules_are_high_severity():
 def test_all_cohort_rules_have_unique_ids():
     ids = [r.id for r in COHORT_RULES]
     assert len(ids) == len(set(ids))
+
+
+@pytest.mark.parametrize("text", [
+    "Scale AI Applied AI Engineer IC London",
+    "IC twin of 017",
+    "IC role preferred",
+    "individual contributor",
+])
+def test_cohort_003_no_longer_flags_ic(text):
+    rule = rule_by_id("cohort-003")
+    assert rule.pattern.search(text) is None

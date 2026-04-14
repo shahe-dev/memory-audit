@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from memory_audit.models import Finding, MemoryFile, Paragraph, Rule
 
-EXEMPTION_TAGS = ("[USER-STATED]", "[INFERRED - NOT CONFIRMED]")
+EXEMPTION_TAGS = (
+    "[USER-STATED]",
+    "[INFERRED - NOT CONFIRMED]",
+    "[INFERRED \u2014 NOT CONFIRMED",  # em-dash variant (matches with or without trailing colon)
+)
 
 
 class RegexDetector:

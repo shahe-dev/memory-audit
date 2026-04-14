@@ -29,7 +29,7 @@ COHORT_RULES: list[Rule] = [
         category="cohort",
         name="Archetype label (operator/builder/commissioner)",
         pattern=re.compile(
-            r"\b(operator|builder|commissioner|founder-type|ic|manager-type)"
+            r"\b(operator|builder|commissioner|founder-type|manager-type)"
             r"(?:-type)?\b(?!\s+(?:role|position|job))",
             re.IGNORECASE,
         ),

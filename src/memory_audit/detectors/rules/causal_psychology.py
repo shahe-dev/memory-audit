@@ -21,7 +21,11 @@ CAUSAL_RULES: list[Rule] = [
         id="causal-002",
         category="causal",
         name="Behavioral tendency attribution",
-        pattern=re.compile(r"\b(tendency to|pattern of|habit of) \w+", re.IGNORECASE),
+        pattern=re.compile(
+            r"\b(his|her|their|user['\u2019]s|the user['\u2019]s|user|the user) "
+            r"(tendency to|pattern of|habit of) \w+",
+            re.IGNORECASE,
+        ),
         severity="high",
         rationale="Attributes an ongoing behavioral tendency to the user",
     ),

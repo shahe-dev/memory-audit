@@ -105,3 +105,21 @@ def test_disabled_rule_does_not_fire():
     mf = make_file("millennial user\n")
     ids = {f.rule_id for f in det.scan([mf])}
     assert "cohort-001" not in ids
+
+
+def test_em_dash_inferred_tag_exempts_paragraph():
+    det = RegexDetector(BUILT_IN_RULES)
+    text = (
+        "Baseline first paragraph.\n"
+        "\n"
+        "[INFERRED \u2014 NOT CONFIRMED: framing the gap as a \"perfectionism "
+        "pattern\" was my psychoanalysis.] millennial perfectionist\n"
+    )
+    mf = make_file(text)
+    assert det.scan([mf]) == []
+
+
+def test_ascii_hyphen_inferred_tag_still_exempts():
+    det = RegexDetector(BUILT_IN_RULES)
+    mf = make_file("[INFERRED - NOT CONFIRMED] millennial perfectionist\n")
+    assert det.scan([mf]) == []
