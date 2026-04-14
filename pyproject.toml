@@ -68,6 +68,7 @@ select = ["E", "F", "I", "B", "UP", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/memory_audit/detectors/llm_classifier.py" = ["E501"]
+"src/memory_audit/reporters/markdown_report.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.10"

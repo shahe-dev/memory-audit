@@ -10,15 +10,11 @@ from memory_audit.models import Finding, ScanStats
 WHAT_TO_DO = """\
 ## What to do with this report
 
-Compressions are phrases where the AI wrote a claim about you that went beyond what you  \
-stated or what is verifiable. Read each finding in context. For each one, decide:
+Compressions are phrases where the AI wrote a claim about you that went beyond what you stated or what is verifiable. Read each finding in context. For each one, decide:
 
-1. **I did say this.** Add `[USER-STATED]` to the line or `user_stated: true` to the  \
-file's frontmatter. Re-run the scan.
-2. **I did not say this.** Edit the memory file. Remove the compression, or replace it  \
-with the observation it was based on.
-3. **It's a useful inference the AI should keep but flag.** Prepend  \
-`[INFERRED - NOT CONFIRMED]` to the line.
+1. **I did say this.** Add `[USER-STATED]` to the line or `user_stated: true` to the file's frontmatter. Re-run the scan.
+2. **I did not say this.** Edit the memory file. Remove the compression, or replace it with the observation it was based on.
+3. **It's a useful inference the AI should keep but flag.** Prepend `[INFERRED - NOT CONFIRMED]` to the line.
 
 memory-audit will skip lines tagged with any of these on the next run.
 """
