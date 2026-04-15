@@ -1,13 +1,15 @@
 # memory-audit
 
-Audit your AI's memory of you for compression patterns that fabricate psychological or characterological claims you never stated.
+A detection library for AI-written characterological claims in persistent user context. Pluggable sources — Claude Code today, ChatGPT and Cursor on the roadmap. Consumed by tools like [memory-guard](https://github.com/shahe-dev/memory-guard) (Claude Code plugin), and usable directly as a CLI.
 
-A February 2026 study of ChatGPT memory found 96 percent of memories are created unilaterally by the system, and 52 percent contain psychological inferences the user never stated ("fear of failure", "tendency to avoid...", cohort labels). `memory-audit` reads your Claude Code memory files locally and flags those patterns.
+A February 2026 study of ChatGPT memory found 96 percent of memories are created unilaterally by the system, and 52 percent contain psychological inferences the user never stated ("fear of failure", "tendency to avoid...", cohort labels). Jain et al. (arXiv 2509.12517) benchmarked that distilled user profiles raise sycophantic wrong answers by 16-45 percent vs no memory. memory-audit reads those memory files locally and flags the patterns responsible.
 
 ## Install
 
+memory-audit is distributed via GitHub, not PyPI. It is a library consumed by tools like [memory-guard](https://github.com/shahe-dev/memory-guard), plus a CLI for direct use.
+
 ```
-pip install memory-audit
+pip install git+https://github.com/shahe-dev/memory-audit.git@v0.1.0-engine
 ```
 
 Requires Python 3.10 or newer.
@@ -76,7 +78,7 @@ memory-audit --rules ./my-rules.yaml
 
 - **v0.2** - ChatGPT and Cursor memory support, rule override, logprob confidence scoring
 - **v0.3** - Patch generator, `--apply` writeback, interactive mode, cross-paragraph patterns
-- **v0.4** - Claude Code plugin with PreToolUse hook on memory writes
+- **Claude Code plugin** - see [memory-guard](https://github.com/shahe-dev/memory-guard) (separate repo): PreToolUse hook that blocks characterological compressions at write time
 
 ## License
 

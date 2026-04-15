@@ -5,7 +5,7 @@ from unittest.mock import patch
 from memory_audit import cli
 from memory_audit.detectors.llm_classifier import LLMClassifier
 
-FIXTURES = Path(__file__).parent / "fixtures" / "shahe_reproduction"
+FIXTURES = Path(__file__).parent / "fixtures" / "sample_reproduction"
 
 
 class StubProvider:
